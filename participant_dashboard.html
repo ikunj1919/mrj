@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Participant Dashboard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+header{
+background:#111827;
+padding:20px;
+text-align:center;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:30px auto;
+}
+
+.profile{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+align-items:center;
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+}
+
+.profile img{
+width:120px;
+height:120px;
+border-radius:50%;
+border:4px solid gold;
+}
+
+.info h2{
+color:#FFD700;
+margin-bottom:10px;
+}
+
+.grid{
+margin-top:30px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h3{
+color:#FFD700;
+margin-bottom:15px;
+}
+
+button{
+padding:12px 18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+background:#FFD700;
+margin-top:15px;
+}
+
+.status{
+font-size:22px;
+font-weight:bold;
+color:#22c55e;
+}
+
+footer{
+margin-top:40px;
+padding:20px;
+text-align:center;
+background:#111827;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🎤 Participant Dashboard</h1>
+
+<p>Maharajganj Poetry Club</p>
+
+</header>
+
+<div class="container">
+
+<div class="profile">
+
+<img src="images/profile.png">
+
+<div class="info">
+
+<h2>Rahul Sharma</h2>
+
+<p>Registration ID : MPC2026001</p>
+
+<p>Category : Poetry</p>
+
+<p>Mobile : 9876543210</p>
+
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Registration Status</h3>
+
+<p class="status">
+
+✅ Approved
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Payment Status</h3>
+
+<p class="status">
+
+✅ Paid
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Event Date</h3>
+
+<p>
+
+20 December 2026
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Reporting Time</h3>
+
+<p>
+
+01:00 PM
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Venue</h3>
+
+<p>
+
+Maharajganj, Uttar Pradesh
+
+</p>
+
+<button>
+
+Open Google Map
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>Entry Pass</h3>
+
+<button onclick="window.location='success.html'">
+
+View Pass
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>Certificate</h3>
+
+<button onclick="window.location='certificate.html'">
+
+Download Certificate
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>WhatsApp Group</h3>
+
+<button onclick="window.open('https://wa.me/919999999999')">
+
+Join Group
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 Maharajganj Poetry Club
+
+</footer>
+
+</body>
+</html>

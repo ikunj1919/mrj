@@ -1,0 +1,29 @@
+{
+  "name": "maharajganj-poetry-club",
+  "version": "5.0.0",
+  "private": true,
+  "description": "Professional Open Mic Event Management System",
+
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+
+  "dependencies": {
+    "firebase": "^11.0.0",
+    "chart.js": "^4.4.0",
+    "html5-qrcode": "^2.3.8",
+    "jspdf": "^2.5.2",
+    "qrcode": "^1.5.3",
+    "emailjs-com": "^3.2.0",
+    "sweetalert2": "^11.15.0",
+    "dayjs": "^1.11.13",
+    "xlsx": "^0.18.5",
+    "uuid": "^11.0.3"
+  },
+
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}

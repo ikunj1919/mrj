@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="registration_form.css">
+    <title>Register - Maharajganj Poetry Club</title>
+</head>
+<body>
+
+<section class="register-section">
+
+    <h1>Registration Form</h1>
+    <p>Maharajganj Poetry Club - Open Mic 2026</p>
+
+    <form id="regForm">
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+        <label for="mobile">Mobile Number</label>
+        <input type="text" id="mobile" name="mobile" placeholder="Enter 10-digit mobile number" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+        <label for="category">Performance Category</label>
+        <select id="category" name="category" required>
+            <option value="">Select Category</option>
+            <option value="poetry">Poetry</option>
+            <option value="shayari">Shayari</option>
+            <option value="ghazal">Ghazal</option>
+            <option value="storytelling">Storytelling</option>
+            <option value="singing">Singing</option>
+            <option value="standup">Stand-up Comedy</option>
+        </select>
+
+        <button type="submit" id="submitBtn">Submit Registration</button>
+
+    </form>
+
+</section>
+
+<script type="module">
+    console.log("Script Loaded");
+
+    import { saveToGoogleSheet } from "./google_sheet.js";
+
+    const form = document.getElementById("regForm");
+
+    form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        console.log("Form Submitted - Validating");
+
+        const name = document.getElementById("name").value;
+        const mobile = document.getElementById("mobile").value;
+        const email = document.getElementById("email").value;
+        const category = document.getElementById("category").value;
+
+        if (name.length < 3) {
+            alert("Please Enter Valid Name");
+            return;
+        }
+        if (mobile.length !== 10) {
+            alert("Please Enter Valid Mobile Number");
+            return;
+        }
+
+        const data = {
+            name: name,
+            mobile: mobile,
+            email: email,
+            category: category,
+            status: "Pending",
+            date: new Date().toLocaleString()
+        };
+
+        console.log("Sending Data To Google Sheet");
+        const ok = await saveToGoogleSheet(data);
+
+        if (ok) {
+            console.log("Data Sent Successfully");
+            alert("Registration Successful!");
+            form.reset();
+        } else {
+            alert("Unable to Save Registration. Try Again.");
+        }
+    });
+</script>
+
+</body>
+</html>

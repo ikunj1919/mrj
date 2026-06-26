@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Winner Selection System</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding:30px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+color:#FFD700;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:#1e293b;
+}
+
+th{
+background:#FFD700;
+color:black;
+padding:15px;
+}
+
+td{
+padding:15px;
+border-bottom:1px solid #444;
+text-align:center;
+}
+
+button{
+padding:12px 20px;
+background:#FFD700;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+margin-top:20px;
+}
+
+button:hover{
+background:orange;
+}
+
+.winnerBox{
+margin-top:40px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:#1e293b;
+padding:25px;
+border-radius:15px;
+text-align:center;
+}
+
+.card h2{
+margin-bottom:15px;
+}
+
+.gold{
+border:3px solid gold;
+}
+
+.silver{
+border:3px solid silver;
+}
+
+.bronze{
+border:3px solid #cd7f32;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+
+🏆 Winner Selection System
+
+</h1>
+
+<table id="winnerTable">
+
+<tr>
+
+<th>Name</th>
+
+<th>Category</th>
+
+<th>Total Score</th>
+
+</tr>
+
+<tr>
+
+<td>Rahul Sharma</td>
+
+<td>Poetry</td>
+
+<td>28</td>
+
+</tr>
+
+<tr>
+
+<td>Anjali Singh</td>
+
+<td>Story</td>
+
+<td>25</td>
+
+</tr>
+
+<tr>
+
+<td>Rohit Verma</td>
+
+<td>Singing</td>
+
+<td>22</td>
+
+</tr>
+
+<tr>
+
+<td>Priya Mishra</td>
+
+<td>Poetry</td>
+
+<td>30</td>
+
+</tr>
+
+<tr>
+
+<td>Aman Yadav</td>
+
+<td>Comedy</td>
+
+<td>19</td>
+
+</tr>
+
+</table>
+
+<center>
+
+<button onclick="declareWinner()">
+
+🎉 Declare Winners
+
+</button>
+
+</center>
+
+<div class="winnerBox">
+
+<div class="card gold">
+
+<h2>🥇 Winner</h2>
+
+<h3 id="first">--</h3>
+
+<p id="firstScore"></p>
+
+</div>
+
+<div class="card silver">
+
+<h2>🥈 Runner Up</h2>
+
+<h3 id="second">--</h3>
+
+<p id="secondScore"></p>
+
+</div>
+
+<div class="card bronze">
+
+<h2>🥉 Third Position</h2>
+
+<h3 id="third">--</h3>
+
+<p id="thirdScore"></p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function declareWinner(){
+
+let rows=document.querySelectorAll("#winnerTable tr");
+
+let participants=[];
+
+for(let i=1;i<rows.length;i++){
+
+let cells=rows[i].cells;
+
+participants.push({
+
+name:cells[0].innerHTML,
+
+category:cells[1].innerHTML,
+
+score:Number(cells[2].innerHTML)
+
+});
+
+}
+
+participants.sort((a,b)=>b.score-a.score);
+
+document.getElementById("first").innerHTML=participants[0].name;
+
+document.getElementById("firstScore").innerHTML=
+
+participants[0].score+"/30";
+
+document.getElementById("second").innerHTML=participants[1].name;
+
+document.getElementById("secondScore").innerHTML=
+
+participants[1].score+"/30";
+
+document.getElementById("third").innerHTML=participants[2].name;
+
+document.getElementById("thirdScore").innerHTML=
+
+participants[2].score+"/30";
+
+launchConfetti();
+
+}
+
+function launchConfetti(){
+
+for(let i=0;i<150;i++){
+
+let c=document.createElement("div");
+
+c.style.position="fixed";
+
+c.style.width="8px";
+
+c.style.height="8px";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.top="-10px";
+
+c.style.background=
+
+["red","blue","green","gold","pink"][Math.floor(Math.random()*5)];
+
+c.style.borderRadius="50%";
+
+c.style.zIndex="9999";
+
+document.body.appendChild(c);
+
+let y=0;
+
+let x=(Math.random()*6)-3;
+
+let fall=setInterval(()=>{
+
+y+=5;
+
+c.style.top=y+"px";
+
+c.style.left=(parseFloat(c.style.left)+x)+"px";
+
+if(y>window.innerHeight){
+
+clearInterval(fall);
+
+c.remove();
+
+}
+
+},20);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

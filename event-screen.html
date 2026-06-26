@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Event Screen</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow:hidden;
+}
+
+header{
+
+height:90px;
+background:#111827;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:0 40px;
+
+}
+
+header h1{
+
+font-size:45px;
+color:#FFD700;
+
+}
+
+.live{
+
+background:red;
+padding:10px 25px;
+border-radius:20px;
+font-weight:bold;
+
+animation:blink 1s infinite;
+
+}
+
+@keyframes blink{
+
+50%{
+
+opacity:.2;
+
+}
+
+}
+
+.hero{
+
+display:grid;
+
+grid-template-columns:2fr 1fr;
+
+height:calc(100vh - 150px);
+
+}
+
+.left{
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+}
+
+.photo{
+
+width:250px;
+height:250px;
+
+border-radius:50%;
+border:8px solid gold;
+
+object-fit:cover;
+
+margin-bottom:25px;
+
+}
+
+.left h2{
+
+font-size:35px;
+color:#FFD700;
+
+}
+
+.left h1{
+
+font-size:70px;
+
+margin:20px 0;
+
+}
+
+.left h3{
+
+font-size:32px;
+
+}
+
+.right{
+
+background:#111827;
+
+padding:25px;
+
+overflow:auto;
+
+}
+
+.card{
+
+background:#1e293b;
+
+padding:20px;
+
+margin-bottom:20px;
+
+border-radius:15px;
+
+}
+
+.card h2{
+
+color:#FFD700;
+
+margin-bottom:15px;
+
+}
+
+.sponsor{
+
+height:120px;
+
+background:#222;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:30px;
+
+}
+
+.count{
+
+font-size:60px;
+
+text-align:center;
+
+color:#22c55e;
+
+}
+
+footer{
+
+position:fixed;
+
+bottom:0;
+
+left:0;
+
+width:100%;
+
+background:#FFD700;
+
+color:black;
+
+padding:15px;
+
+font-size:24px;
+
+font-weight:bold;
+
+overflow:hidden;
+
+white-space:nowrap;
+
+}
+
+.ticker{
+
+display:inline-block;
+
+padding-left:100%;
+
+animation:scroll 18s linear infinite;
+
+}
+
+@keyframes scroll{
+
+0%{
+
+transform:translateX(0);
+
+}
+
+100%{
+
+transform:translateX(-120%);
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>
+
+🎤 Maharajganj Poetry Club
+
+</h1>
+
+<div class="live">
+
+🔴 LIVE
+
+</div>
+
+</header>
+
+<div class="hero">
+
+<div class="left">
+
+<img
+class="photo"
+src="images/profile.png">
+
+<h2>
+
+NOW PERFORMING
+
+</h2>
+
+<h1 id="performer">
+
+Rahul Sharma
+
+</h1>
+
+<h3 id="category">
+
+Poetry
+
+</h3>
+
+</div>
+
+<div class="right">
+
+<div class="card">
+
+<h2>
+
+⏱ Remaining Time
+
+</h2>
+
+<div
+class="count"
+id="timer">
+
+05:00
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>
+
+🎤 Next Performer
+
+</h2>
+
+<h1 id="next">
+
+Anjali Singh
+
+</h1>
+
+</div>
+
+<div class="card">
+
+<h2>
+
+🏢 Sponsor
+
+</h2>
+
+<div class="sponsor">
+
+YOUR SPONSOR
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>
+
+📢 Announcement
+
+</h2>
+
+<p id="notice">
+
+Welcome To Maharajganj Poetry Club Open Mic Show
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+<div class="ticker">
+
+Welcome Everyone • Please Keep Your Mobile Silent • Support Every Performer • Enjoy The Show ❤️
+
+</div>
+
+</footer>
+
+<script>
+
+let performers=[
+
+{
+
+name:"Rahul Sharma",
+
+category:"Poetry"
+
+},
+
+{
+
+name:"Anjali Singh",
+
+category:"Story"
+
+},
+
+{
+
+name:"Aman Yadav",
+
+category:"Comedy"
+
+},
+
+{
+
+name:"Priya Mishra",
+
+category:"Singing"
+
+}
+
+];
+
+let current=0;
+
+function nextPerformer(){
+
+current++;
+
+if(current>=performers.length){
+
+current=0;
+
+}
+
+performer.innerHTML=
+
+performers[current].name;
+
+category.innerHTML=
+
+performers[current].category;
+
+let n=current+1;
+
+if(n>=performers.length){
+
+n=0;
+
+}
+
+next.innerHTML=
+
+performers[n].name;
+
+resetTimer();
+
+}
+
+let time=300;
+
+let timer;
+
+function display(){
+
+let m=Math.floor(time/60);
+
+let s=time%60;
+
+document.getElementById("timer").innerHTML=
+
+String(m).padStart(2,"0")
+
++":"
+
++
+
+String(s).padStart(2,"0");
+
+}
+
+function start(){
+
+clearInterval(timer);
+
+timer=setInterval(()=>{
+
+if(time>0){
+
+time--;
+
+display();
+
+}
+
+},1000);
+
+}
+
+function resetTimer(){
+
+time=300;
+
+display();
+
+start();
+
+}
+
+resetTimer();
+
+document.addEventListener("keydown",function(e){
+
+if(e.code==="Space"){
+
+nextPerformer();
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gate Scanner | Maharajganj Poetry Club</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding:20px;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+color:#FFD700;
+margin-bottom:25px;
+}
+
+#reader{
+width:100%;
+max-width:500px;
+margin:20px auto;
+background:white;
+padding:15px;
+border-radius:15px;
+}
+
+.result{
+
+margin-top:30px;
+background:#1e293b;
+padding:25px;
+border-radius:15px;
+
+display:none;
+
+}
+
+.result img{
+
+width:130px;
+height:130px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid gold;
+
+}
+
+.row{
+
+display:flex;
+gap:30px;
+align-items:center;
+flex-wrap:wrap;
+
+}
+
+.info h2{
+
+color:#FFD700;
+margin-bottom:10px;
+
+}
+
+.status{
+
+margin-top:20px;
+font-size:24px;
+font-weight:bold;
+
+}
+
+.valid{
+
+color:#22c55e;
+
+}
+
+.invalid{
+
+color:#ef4444;
+
+}
+
+.counter{
+
+margin-top:30px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+
+}
+
+.card{
+
+background:#1e293b;
+padding:25px;
+border-radius:15px;
+text-align:center;
+
+}
+
+.card h2{
+
+color:#FFD700;
+
+}
+
+.card h1{
+
+margin-top:10px;
+font-size:45px;
+
+}
+
+button{
+
+margin-top:20px;
+padding:15px 25px;
+background:#FFD700;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎟 QR Entry Scanner</h1>
+
+<div id="reader"></div>
+
+<div class="result" id="result">
+
+<div class="row">
+
+<img src="images/profile.png">
+
+<div class="info">
+
+<h2 id="name">
+
+Rahul Sharma
+
+</h2>
+
+<p><b>ID:</b> <span id="rid"></span></p>
+
+<p><b>Category:</b> <span id="category"></span></p>
+
+<p><b>Seat:</b> <span id="seat"></span></p>
+
+<div id="status"
+class="status valid">
+
+✅ Entry Allowed
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="counter">
+
+<div class="card">
+
+<h2>Total Entry</h2>
+
+<h1 id="entryCount">
+
+0
+
+</h1>
+
+</div>
+
+<div class="card">
+
+<h2>Rejected</h2>
+
+<h1 id="rejectCount">
+
+0
+
+</h1>
+
+</div>
+
+</div>
+
+<center>
+
+<button onclick="location.reload()">
+
+Restart Scanner
+
+</button>
+
+</center>
+
+</div>
+
+<script>
+
+let entry=0;
+
+let reject=0;
+
+const enteredTickets=new Set();
+
+function onScanSuccess(decodedText){
+
+try{
+
+let data=JSON.parse(decodedText);
+
+if(enteredTickets.has(data.id)){
+
+reject++;
+
+rejectCount.innerHTML=reject;
+
+status.innerHTML="❌ Duplicate Entry";
+
+status.className="status invalid";
+
+}else{
+
+enteredTickets.add(data.id);
+
+entry++;
+
+entryCount.innerHTML=entry;
+
+name.innerHTML=data.name;
+
+rid.innerHTML=data.id;
+
+category.innerHTML=data.category;
+
+seat.innerHTML=data.seat || "General";
+
+status.innerHTML="✅ Entry Allowed";
+
+status.className="status valid";
+
+}
+
+result.style.display="block";
+
+}catch(e){
+
+reject++;
+
+rejectCount.innerHTML=reject;
+
+result.style.display="block";
+
+status.innerHTML="❌ Invalid QR Code";
+
+status.className="status invalid";
+
+}
+
+}
+
+const scanner=new Html5QrcodeScanner(
+
+"reader",
+
+{
+
+fps:10,
+
+qrbox:250
+
+}
+
+);
+
+scanner.render(onScanSuccess);
+
+</script>
+
+</body>
+</html>

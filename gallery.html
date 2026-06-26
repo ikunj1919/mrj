@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gallery | Maharajganj Poetry Club</title>
+
+<link rel="stylesheet"
+href="css/style.css">
+
+<style>
+
+body{
+
+margin:0;
+font-family:Arial;
+background:#0f172a;
+color:white;
+
+}
+
+header{
+
+background:#111827;
+padding:20px;
+text-align:center;
+
+}
+
+header h1{
+
+color:#FFD700;
+
+}
+
+.gallery{
+
+width:90%;
+margin:40px auto;
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(280px,1fr));
+
+gap:20px;
+
+}
+
+.card{
+
+background:#1e293b;
+
+border-radius:15px;
+
+overflow:hidden;
+
+transition:.4s;
+
+box-shadow:0 0 20px rgba(0,0,0,.3);
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.card img{
+
+width:100%;
+height:250px;
+
+object-fit:cover;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+.card img:hover{
+
+transform:scale(1.05);
+
+}
+
+.info{
+
+padding:20px;
+
+}
+
+.info h3{
+
+margin-bottom:10px;
+
+color:#FFD700;
+
+}
+
+.info p{
+
+color:#ddd;
+
+line-height:25px;
+
+}
+
+.buttons{
+
+margin-top:15px;
+
+display:flex;
+
+justify-content:space-between;
+
+}
+
+button{
+
+padding:10px 18px;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+.like{
+
+background:#e63946;
+
+color:white;
+
+}
+
+.download{
+
+background:#FFD700;
+
+}
+
+#preview{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,.9);
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:999;
+
+}
+
+#preview img{
+
+max-width:90%;
+
+max-height:90%;
+
+border-radius:15px;
+
+}
+
+.close{
+
+position:absolute;
+
+top:30px;
+
+right:40px;
+
+font-size:40px;
+
+cursor:pointer;
+
+color:white;
+
+}
+
+footer{
+
+padding:30px;
+
+text-align:center;
+
+background:#111827;
+
+margin-top:40px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>
+
+📸 Gallery
+
+</h1>
+
+<p>
+
+Maharajganj Poetry Club
+
+</p>
+
+</header>
+
+<div class="gallery">
+
+<div class="card">
+
+<img src="images/gallery1.jpg"
+onclick="openImage(this.src)">
+
+<div class="info">
+
+<h3>Open Mic 2025</h3>
+
+<p>
+
+Poetry Performance
+
+</p>
+
+<div class="buttons">
+
+<button class="like"
+onclick="like(this)">
+
+❤️ Like
+
+</button>
+
+<a href="images/gallery1.jpg"
+download>
+
+<button class="download">
+
+⬇ Download
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="images/gallery2.jpg"
+onclick="openImage(this.src)">
+
+<div class="info">
+
+<h3>Audience</h3>
+
+<p>
+
+Live Audience Moments
+
+</p>
+
+<div class="buttons">
+
+<button class="like"
+onclick="like(this)">
+
+❤️ Like
+
+</button>
+
+<a href="images/gallery2.jpg"
+download>
+
+<button class="download">
+
+⬇ Download
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="images/gallery3.jpg"
+onclick="openImage(this.src)">
+
+<div class="info">
+
+<h3>Winner</h3>
+
+<p>
+
+Prize Distribution
+
+</p>
+
+<div class="buttons">
+
+<button class="like"
+onclick="like(this)">
+
+❤️ Like
+
+</button>
+
+<a href="images/gallery3.jpg"
+download>
+
+<button class="download">
+
+⬇ Download
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="preview">
+
+<span class="close"
+onclick="closeImage()">
+
+×
+
+</span>
+
+<img id="showImage">
+
+</div>
+
+<footer>
+
+© 2026
+
+Maharajganj Poetry Club
+
+</footer>
+
+<script>
+
+function openImage(src){
+
+document.getElementById("preview").style.display="flex";
+
+document.getElementById("showImage").src=src;
+
+}
+
+function closeImage(){
+
+document.getElementById("preview").style.display="none";
+
+}
+
+function like(btn){
+
+btn.innerHTML="❤️ Liked";
+
+btn.style.background="green";
+
+}
+
+</script>
+
+</body>
+</html>

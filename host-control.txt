@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Host Control Panel</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding:25px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+color:#FFD700;
+margin-bottom:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+.card h2{
+color:#FFD700;
+margin-bottom:20px;
+}
+
+button{
+width:100%;
+padding:15px;
+margin:8px 0;
+border:none;
+border-radius:10px;
+background:#FFD700;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:orange;
+}
+
+textarea{
+width:100%;
+height:120px;
+padding:15px;
+border:none;
+border-radius:10px;
+resize:none;
+}
+
+input{
+width:100%;
+padding:14px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+}
+
+.timer{
+font-size:70px;
+text-align:center;
+color:#22c55e;
+margin:20px 0;
+}
+
+.current{
+font-size:28px;
+text-align:center;
+margin-bottom:20px;
+}
+
+footer{
+margin-top:40px;
+text-align:center;
+color:#aaa;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎤 Host Control Panel</h1>
+
+<div class="grid">
+
+<div class="card">
+
+<h2>Current Performer</h2>
+
+<div class="current" id="currentName">
+
+Rahul Sharma
+
+</div>
+
+<input id="nextParticipant"
+placeholder="Next Performer">
+
+<button onclick="nextPerformer()">
+
+⏭ Next Performer
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Performance Timer</h2>
+
+<div class="timer"
+id="timer">
+
+05:00
+
+</div>
+
+<button onclick="startTimer()">
+
+▶ Start
+
+</button>
+
+<button onclick="pauseTimer()">
+
+⏸ Pause
+
+</button>
+
+<button onclick="resetTimer()">
+
+🔄 Reset
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Live Announcement</h2>
+
+<textarea
+id="notice"
+placeholder="Write Announcement..."></textarea>
+
+<button onclick="showNotice()">
+
+📢 Publish
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Sound Effects</h2>
+
+<button onclick="playApplause()">
+
+👏 Applause
+
+</button>
+
+<button onclick="playBell()">
+
+🔔 Bell
+
+</button>
+
+<button onclick="winnerReveal()">
+
+🏆 Winner Reveal
+
+</button>
+
+</div>
+
+</div>
+
+<footer>
+
+Maharajganj Poetry Club • Host Console
+
+</footer>
+
+</div>
+
+<script>
+
+let time=300;
+
+let interval;
+
+function display(){
+
+let m=Math.floor(time/60);
+
+let s=time%60;
+
+document.getElementById("timer").innerHTML=
+
+String(m).padStart(2,"0")+":"+
+
+String(s).padStart(2,"0");
+
+}
+
+display();
+
+function startTimer(){
+
+clearInterval(interval);
+
+interval=setInterval(()=>{
+
+if(time>0){
+
+time--;
+
+display();
+
+}
+
+},1000);
+
+}
+
+function pauseTimer(){
+
+clearInterval(interval);
+
+}
+
+function resetTimer(){
+
+clearInterval(interval);
+
+time=300;
+
+display();
+
+}
+
+function nextPerformer(){
+
+let name=document.getElementById("nextParticipant").value;
+
+if(name){
+
+document.getElementById("currentName").innerHTML=name;
+
+document.getElementById("nextParticipant").value="";
+
+resetTimer();
+
+}
+
+}
+
+function showNotice(){
+
+alert(
+
+"Announcement Published\n\n"+
+
+document.getElementById("notice").value
+
+);
+
+}
+
+function playApplause(){
+
+alert("👏 Audience Applause");
+
+}
+
+function playBell(){
+
+alert("🔔 Bell Sound");
+
+}
+
+function winnerReveal(){
+
+alert("🏆 Winner Reveal Started!");
+
+}
+
+</script>
+
+</body>
+</html>

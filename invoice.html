@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Invoice</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#ececec;
+padding:30px;
+}
+
+.invoice{
+
+max-width:900px;
+margin:auto;
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+
+}
+
+.header{
+
+display:flex;
+justify-content:space-between;
+border-bottom:2px solid #ddd;
+padding-bottom:20px;
+
+}
+
+.logo{
+
+font-size:30px;
+font-weight:bold;
+color:#d4af37;
+
+}
+
+.status{
+
+background:#22c55e;
+color:white;
+padding:8px 15px;
+border-radius:20px;
+
+}
+
+.info{
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-top:30px;
+
+}
+
+.box{
+
+background:#f8f8f8;
+padding:20px;
+border-radius:10px;
+
+}
+
+.box h3{
+
+margin-bottom:10px;
+color:#0f172a;
+
+}
+
+table{
+
+width:100%;
+border-collapse:collapse;
+margin-top:30px;
+
+}
+
+table th{
+
+background:#111827;
+color:white;
+padding:15px;
+
+}
+
+table td{
+
+padding:15px;
+border-bottom:1px solid #ddd;
+
+}
+
+.total{
+
+margin-top:20px;
+text-align:right;
+font-size:25px;
+font-weight:bold;
+color:#111827;
+
+}
+
+.buttons{
+
+margin-top:30px;
+display:flex;
+gap:15px;
+justify-content:center;
+
+}
+
+button{
+
+padding:14px 25px;
+border:none;
+background:#FFD700;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+
+}
+
+button:hover{
+
+background:orange;
+
+}
+
+.footer{
+
+margin-top:30px;
+text-align:center;
+color:#666;
+
+}
+
+@media print{
+
+button{
+
+display:none;
+
+}
+
+body{
+
+background:white;
+
+}
+
+.invoice{
+
+box-shadow:none;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="invoice">
+
+<div class="header">
+
+<div>
+
+<div class="logo">
+
+🎤 Maharajganj Poetry Club
+
+</div>
+
+<p>
+
+Registration Invoice
+
+</p>
+
+</div>
+
+<div>
+
+<span class="status">
+
+PAID
+
+</span>
+
+</div>
+
+</div>
+
+<div class="info">
+
+<div class="box">
+
+<h3>Participant</h3>
+
+<p><b>Name:</b> Rahul Sharma</p>
+
+<p><b>ID:</b> MPC2026001</p>
+
+<p><b>Mobile:</b> 9876543210</p>
+
+<p><b>Email:</b> rahul@gmail.com</p>
+
+</div>
+
+<div class="box">
+
+<h3>Event</h3>
+
+<p><b>Open Mic 2026</b></p>
+
+<p>Date : 20 December 2026</p>
+
+<p>Venue : Maharajganj</p>
+
+</div>
+
+</div>
+
+<table>
+
+<tr>
+
+<th>Description</th>
+
+<th>Amount</th>
+
+</tr>
+
+<tr>
+
+<td>Registration Fee</td>
+
+<td>₹199</td>
+
+</tr>
+
+<tr>
+
+<td>GST</td>
+
+<td>₹0</td>
+
+</tr>
+
+<tr>
+
+<td>Discount</td>
+
+<td>₹0</td>
+
+</tr>
+
+</table>
+
+<div class="total">
+
+Total : ₹199
+
+</div>
+
+<div class="buttons">
+
+<button onclick="window.print()">
+
+🖨 Print Invoice
+
+</button>
+
+<button onclick="downloadPDF()">
+
+⬇ Download PDF
+
+</button>
+
+</div>
+
+<div class="footer">
+
+© 2026 Maharajganj Poetry Club
+
+</div>
+
+</div>
+
+<script>
+
+function downloadPDF(){
+
+window.print();
+
+}
+
+</script>
+
+</body>
+</html>

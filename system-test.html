@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>System Test</title>
+
+<style>
+
+body{
+
+font-family:Arial;
+
+background:#0f172a;
+
+color:white;
+
+padding:30px;
+
+}
+
+button{
+
+padding:15px 25px;
+
+background:#FFD700;
+
+border:none;
+
+font-size:18px;
+
+cursor:pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🔧 MPC System Test</h1>
+
+<p>
+
+Click the button below to test all modules.
+
+</p>
+
+<button onclick="run()">
+
+Run Test
+
+</button>
+
+<script type="module">
+
+import report from "./js/system-check.js";
+
+window.run=function(){
+
+console.table(report);
+
+alert("Check Browser Console");
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,369 @@
+/*=========================
+ Maharajganj Poetry Club
+ Premium CSS
+==========================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0f172a;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* Navbar */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+    background:rgba(15,23,42,.8);
+    backdrop-filter:blur(12px);
+    z-index:1000;
+}
+
+.logo{
+    color:#FFD700;
+    font-size:30px;
+    font-weight:700;
+}
+
+nav{
+    display:flex;
+    gap:30px;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    transition:.3s;
+    font-weight:500;
+}
+
+nav a:hover{
+    color:#FFD700;
+}
+
+/* Hero */
+
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+    url('../images/banner.jpg') center/cover;
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.hero h1{
+    font-size:70px;
+    color:#FFD700;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:22px;
+    line-height:35px;
+    margin-bottom:35px;
+}
+
+/* Buttons */
+
+.btn{
+    display:inline-block;
+    padding:16px 42px;
+    border-radius:50px;
+    text-decoration:none;
+    background:#FFD700;
+    color:#000;
+    font-weight:bold;
+    transition:.4s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 25px #FFD700;
+}
+
+/* Section */
+
+section{
+    padding:100px 8%;
+}
+
+/* Title */
+
+.title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.title h2{
+    font-size:45px;
+    color:#FFD700;
+}
+
+.title p{
+    color:#ddd;
+    margin-top:10px;
+}
+
+/* Cards */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:18px;
+    padding:35px;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 10px 25px rgba(255,215,0,.3);
+}
+
+.card h3{
+    color:#FFD700;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#ddd;
+    line-height:28px;
+}
+
+/* Event */
+
+.event-box{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.event-item{
+    background:#111827;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.event-item h3{
+    color:#FFD700;
+    margin-bottom:12px;
+}
+
+/* Gallery */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:15px;
+    transition:.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* Countdown */
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+}
+
+.time-box{
+    background:#1e293b;
+    width:120px;
+    height:120px;
+    border-radius:18px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.time-box h1{
+    color:#FFD700;
+    font-size:42px;
+}
+
+.time-box p{
+    margin-top:8px;
+}
+
+/* Contact */
+
+.contact{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:40px;
+}
+
+.contact input,
+.contact textarea{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:10px;
+    margin-bottom:18px;
+    background:#1e293b;
+    color:#fff;
+}
+
+.contact textarea{
+    height:170px;
+}
+
+/* Footer */
+
+footer{
+    background:#020617;
+    text-align:center;
+    padding:40px;
+}
+
+footer h2{
+    color:#FFD700;
+    margin-bottom:15px;
+}
+
+footer p{
+    color:#bbb;
+}
+
+/* Floating WhatsApp */
+
+.whatsapp{
+position:fixed;
+right:20px;
+bottom:20px;
+width:60px;
+height:60px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:28px;
+color:white;
+text-decoration:none;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+z-index:999;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:45px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+header{
+padding:15px 5%;
+}
+
+nav{
+display:none;
+}
+
+.title h2{
+font-size:34px;
+}
+
+}
+
+/* Registration Form Styling */
+.register-section {
+    max-width: 500px;
+    margin: 80px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.15);
+}
+
+.register-section h1 {
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.register-section p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.register-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.register-section label {
+    font-weight: bold;
+    margin-bottom: -10px;
+}
+
+.register-section input,
+.register-section select,
+.register-section button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.register-section button {
+    background: #d62828;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.register-section button:hover {
+    background: #a81e1e;
+}

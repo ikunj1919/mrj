@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Registrations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+        h1 {
+            text-align: center;
+            color: #d62828;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #d62828;
+            color: #fff;
+        }
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        #loading {
+            text-align: center;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Open Mic 2026 - Registrations</h1>
+    <p id="loading">Loading data...</p>
+    <table id="dataTable" style="display:none;">
+        <thead>
+            <tr id="tableHead"></tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+    <script>
+        const SHEET_URL = "https://script.google.com/macros/s/AKfycbxvzidzVOEZT5JffpO3S8bLWq-TCX9NaG25g2neyHa3cB1n7xOusumR3kTkAnKvHDKPjQ/exec";
+
+        async function loadData() {
+            try {
+                const response = await fetch(SHEET_URL);
+                const data = await response.json();
+
+                if (data.length === 0) {
+                    document.getElementById("loading").innerText = "No registrations yet.";
+                    return;
+                }
+
+                const headers = Object.keys(data[0]);
+                const headRow = document.getElementById("tableHead");
+                headers.forEach(h => {
+                    const th = document.createElement("th");
+                    th.innerText = h;
+                    headRow.appendChild(th);
+                });
+
+                const tbody = document.getElementById("tableBody");
+                data.forEach(row => {
+                    const tr = document.createElement("tr");
+                    headers.forEach(h => {
+                        const td = document.createElement("td");
+                        td.innerText = row[h];
+                        tr.appendChild(td);
+                    });
+                    tbody.appendChild(tr);
+                });
+
+                document.getElementById("loading").style.display = "none";
+                document.getElementById("dataTable").style.display = "table";
+
+            } catch (error) {
+                document.getElementById("loading").innerText = "Error loading data.";
+                console.log(error);
+            }
+        }
+
+        loadData();
+    </script>
+
+</body>
+</html>

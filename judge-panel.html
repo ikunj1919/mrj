@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Judge Panel</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+
+background:#0f172a;
+color:white;
+padding:30px;
+
+}
+
+.container{
+
+max-width:1200px;
+margin:auto;
+
+}
+
+h1{
+
+text-align:center;
+margin-bottom:30px;
+color:#FFD700;
+
+}
+
+table{
+
+width:100%;
+border-collapse:collapse;
+background:#1e293b;
+
+}
+
+th{
+
+background:#FFD700;
+color:black;
+padding:15px;
+
+}
+
+td{
+
+padding:15px;
+text-align:center;
+border-bottom:1px solid #444;
+
+}
+
+input{
+
+width:70px;
+padding:8px;
+text-align:center;
+
+}
+
+button{
+
+padding:10px 18px;
+border:none;
+background:#FFD700;
+cursor:pointer;
+border-radius:8px;
+font-weight:bold;
+
+}
+
+button:hover{
+
+background:orange;
+
+}
+
+.result{
+
+margin-top:40px;
+
+background:#1e293b;
+
+padding:25px;
+
+border-radius:15px;
+
+}
+
+.result h2{
+
+color:#FFD700;
+
+margin-bottom:15px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+
+👨‍⚖️ Judge Evaluation Panel
+
+</h1>
+
+<table id="judgeTable">
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Category</th>
+
+<th>Content</th>
+
+<th>Delivery</th>
+
+<th>Confidence</th>
+
+<th>Total</th>
+
+<th>Save</th>
+
+</tr>
+
+<tr>
+
+<td>MPC001</td>
+
+<td>Rahul Sharma</td>
+
+<td>Poetry</td>
+
+<td><input type="number" max="10"></td>
+
+<td><input type="number" max="10"></td>
+
+<td><input type="number" max="10"></td>
+
+<td class="total">0</td>
+
+<td>
+
+<button onclick="calculate(this)">
+
+Save
+
+</button>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>MPC002</td>
+
+<td>Anjali Singh</td>
+
+<td>Story</td>
+
+<td><input type="number" max="10"></td>
+
+<td><input type="number" max="10"></td>
+
+<td><input type="number" max="10"></td>
+
+<td class="total">0</td>
+
+<td>
+
+<button onclick="calculate(this)">
+
+Save
+
+</button>
+
+</td>
+
+</tr>
+
+</table>
+
+<div class="result">
+
+<h2>
+
+🏆 Live Leaderboard
+
+</h2>
+
+<ol id="leaderboard">
+
+</ol>
+
+</div>
+
+</div>
+
+<script>
+
+let scores=[];
+
+function calculate(btn){
+
+let row=btn.parentElement.parentElement;
+
+let inputs=row.querySelectorAll("input");
+
+let total=0;
+
+inputs.forEach(i=>{
+
+total+=Number(i.value);
+
+});
+
+row.querySelector(".total").innerHTML=total;
+
+let name=row.cells[1].innerHTML;
+
+scores=scores.filter(
+
+x=>x.name!=name
+
+);
+
+scores.push({
+
+name:name,
+
+score:total
+
+});
+
+scores.sort(
+
+(a,b)=>b.score-a.score
+
+);
+
+let board=document.getElementById("leaderboard");
+
+board.innerHTML="";
+
+scores.forEach(p=>{
+
+board.innerHTML+=
+
+"<li>"+
+
+p.name+
+
+" - "+
+
+p.score+
+
+"/30</li>";
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>

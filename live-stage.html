@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Stage Screen</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+
+background:#050816;
+color:white;
+overflow:hidden;
+
+}
+
+.header{
+
+height:100px;
+
+background:#111827;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:0 50px;
+
+}
+
+.header h1{
+
+font-size:45px;
+color:#FFD700;
+
+}
+
+.clock{
+
+font-size:35px;
+
+}
+
+.main{
+
+display:grid;
+
+grid-template-columns:2fr 1fr;
+
+height:calc(100vh - 100px);
+
+}
+
+.stage{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+background:#0f172a;
+
+}
+
+.stage h2{
+
+font-size:35px;
+color:#FFD700;
+
+margin-bottom:20px;
+
+}
+
+.stage h1{
+
+font-size:70px;
+
+margin-bottom:20px;
+
+}
+
+.stage p{
+
+font-size:30px;
+
+}
+
+.side{
+
+background:#111827;
+
+padding:25px;
+
+overflow:auto;
+
+}
+
+.box{
+
+background:#1e293b;
+
+padding:20px;
+
+margin-bottom:20px;
+
+border-radius:15px;
+
+}
+
+.box h2{
+
+margin-bottom:15px;
+color:#FFD700;
+
+}
+
+.next{
+
+font-size:30px;
+
+}
+
+.notice{
+
+font-size:20px;
+
+line-height:35px;
+
+}
+
+.timer{
+
+font-size:70px;
+
+text-align:center;
+
+color:#22c55e;
+
+margin-top:20px;
+
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+margin-top:10px;
+
+background:#FFD700;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+font-size:18px;
+
+font-weight:bold;
+
+}
+
+button:hover{
+
+background:orange;
+
+}
+
+footer{
+
+position:fixed;
+
+bottom:0;
+
+width:100%;
+
+background:#FFD700;
+
+color:black;
+
+padding:12px;
+
+font-weight:bold;
+
+font-size:22px;
+
+overflow:hidden;
+
+white-space:nowrap;
+
+}
+
+.marquee{
+
+display:inline-block;
+
+padding-left:100%;
+
+animation:move 20s linear infinite;
+
+}
+
+@keyframes move{
+
+0%{
+
+transform:translateX(0);
+
+}
+
+100%{
+
+transform:translateX(-120%);
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>
+
+🎤 Maharajganj Poetry Club
+
+</h1>
+
+<div class="clock"
+id="clock">
+
+00:00:00
+
+</div>
+
+</div>
+
+<div class="main">
+
+<div class="stage">
+
+<h2>
+
+Now Performing
+
+</h2>
+
+<h1 id="currentName">
+
+Rahul Sharma
+
+</h1>
+
+<p id="currentCategory">
+
+Poetry
+
+</p>
+
+<div class="timer"
+id="timer">
+
+05:00
+
+</div>
+
+</div>
+
+<div class="side">
+
+<div class="box">
+
+<h2>
+
+Next Performer
+
+</h2>
+
+<div class="next"
+id="nextName">
+
+Anjali Singh
+
+</div>
+
+</div>
+
+<div class="box">
+
+<h2>
+
+Announcement
+
+</h2>
+
+<div class="notice"
+id="announcement">
+
+Welcome everyone to the Open Mic Show.
+
+</div>
+
+</div>
+
+<div class="box">
+
+<h2>
+
+Controls
+
+</h2>
+
+<button onclick="nextParticipant()">
+
+Next Participant
+
+</button>
+
+<button onclick="resetTimer()">
+
+Reset Timer
+
+</button>
+
+<button onclick="toggleFullScreen()">
+
+Fullscreen
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+<div class="marquee">
+
+Welcome to Maharajganj Poetry Club Open Mic Show • Best Wishes To All Participants • Please Maintain Silence During Performances 🎤
+
+</div>
+
+</footer>
+
+<script>
+
+const performers=[
+
+{name:"Rahul Sharma",category:"Poetry"},
+
+{name:"Anjali Singh",category:"Storytelling"},
+
+{name:"Aman Yadav",category:"Comedy"},
+
+{name:"Priya Mishra",category:"Singing"}
+
+];
+
+let index=0;
+
+function nextParticipant(){
+
+index++;
+
+if(index>=performers.length){
+
+index=0;
+
+}
+
+currentName.innerHTML=performers[index].name;
+
+currentCategory.innerHTML=performers[index].category;
+
+let next=index+1;
+
+if(next>=performers.length){
+
+next=0;
+
+}
+
+nextName.innerHTML=performers[next].name;
+
+resetTimer();
+
+}
+
+let seconds=300;
+
+let timer;
+
+function startTimer(){
+
+clearInterval(timer);
+
+timer=setInterval(()=>{
+
+let m=Math.floor(seconds/60);
+
+let s=seconds%60;
+
+timer.innerHTML=
+
+String(m).padStart(2,"0")
+
++":"
+
++
+
+String(s).padStart(2,"0");
+
+seconds--;
+
+if(seconds<0){
+
+clearInterval(timer);
+
+}
+
+},1000);
+
+}
+
+function resetTimer(){
+
+seconds=300;
+
+startTimer();
+
+}
+
+startTimer();
+
+function toggleFullScreen(){
+
+if(!document.fullscreenElement){
+
+document.documentElement.requestFullscreen();
+
+}else{
+
+document.exitFullscreen();
+
+}
+
+}
+
+setInterval(()=>{
+
+let d=new Date();
+
+clock.innerHTML=
+
+d.toLocaleTimeString();
+
+},1000);
+
+</script>
+
+</body>
+</html>

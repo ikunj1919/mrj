@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Entry Pass</title>
+
+<link rel="stylesheet"
+href="css/style.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+
+background:#0f172a;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+min-height:100vh;
+
+padding:20px;
+
+}
+
+.ticket{
+
+width:900px;
+
+max-width:100%;
+
+background:white;
+
+border-radius:20px;
+
+overflow:hidden;
+
+box-shadow:0 0 40px rgba(0,0,0,.5);
+
+}
+
+.top{
+
+background:#FFD700;
+
+padding:20px;
+
+text-align:center;
+
+}
+
+.top h1{
+
+color:#111827;
+
+}
+
+.middle{
+
+display:flex;
+
+flex-wrap:wrap;
+
+padding:30px;
+
+}
+
+.left{
+
+flex:1;
+
+text-align:center;
+
+}
+
+.left img{
+
+width:170px;
+
+height:170px;
+
+border-radius:50%;
+
+border:5px solid gold;
+
+object-fit:cover;
+
+}
+
+.right{
+
+flex:2;
+
+padding:20px;
+
+color:#111827;
+
+}
+
+.right h2{
+
+margin-bottom:15px;
+
+}
+
+.info{
+
+margin:12px 0;
+
+font-size:18px;
+
+}
+
+.qr{
+
+margin-top:25px;
+
+}
+
+.qr canvas{
+
+border:1px solid #ddd;
+
+padding:10px;
+
+}
+
+.footer{
+
+background:#111827;
+
+color:white;
+
+padding:20px;
+
+display:flex;
+
+justify-content:space-between;
+
+flex-wrap:wrap;
+
+}
+
+button{
+
+padding:14px 24px;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+background:#FFD700;
+
+font-weight:bold;
+
+margin:5px;
+
+}
+
+button:hover{
+
+background:orange;
+
+}
+
+@media(max-width:700px){
+
+.middle{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.right{
+
+padding:10px;
+
+}
+
+.footer{
+
+justify-content:center;
+
+}
+
+}
+
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+<script src="js/qr-ticket.js"></script>
+
+</head>
+
+<body>
+
+<div class="ticket">
+
+<div class="top">
+
+<h1>
+
+🎤 MAHARAJGANJ POETRY CLUB
+
+</h1>
+
+<h3>
+
+OFFICIAL ENTRY PASS
+
+</h3>
+
+</div>
+
+<div class="middle">
+
+<div class="left">
+
+<img src="images/profile.png">
+
+<div class="qr">
+
+<canvas id="ticketQR"></canvas>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<h2 id="ticketName">
+
+Participant Name
+
+</h2>
+
+<div class="info">
+
+<b>Registration ID:</b>
+
+<span id="ticketID"></span>
+
+</div>
+
+<div class="info">
+
+<b>Category:</b>
+
+<span id="ticketCategory"></span>
+
+</div>
+
+<div class="info">
+
+<b>Performance:</b>
+
+<span id="ticketTitle"></span>
+
+</div>
+
+<div class="info">
+
+<b>Date:</b>
+
+<span id="ticketDate"></span>
+
+</div>
+
+<div class="info">
+
+<b>Venue:</b>
+
+<span id="ticketVenue"></span>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+<div>
+
+<button onclick="printTicket()">
+
+🖨 Print
+
+</button>
+
+<button onclick="ticketSystem.downloadTicket()">
+
+⬇ Download
+
+</button>
+
+</div>
+
+<div>
+
+<b>
+
+Carry this pass during reporting.
+
+</b>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const participant={
+
+id:"MPC20260001",
+
+name:"Rahul Sharma",
+
+mobile:"9876543210",
+
+category:"Poetry",
+
+title:"Mother"
+
+};
+
+const ticket=
+
+ticketSystem.generateTicket(participant);
+
+ticketSystem.showTicket(ticket);
+
+</script>
+
+</body>
+
+</html>
